@@ -19,10 +19,22 @@
 #
 ---
 include:
+  # Primary pair: retains the existing Bluetooth name and stored bonds.
   - board: nice_nano_v2
     shield: corne_left nice_view_adapter nice_view
-    artifact-name: corne_left
+    artifact-name: unicorny_left
 
   - board: nice_nano_v2
     shield: corne_right nice_view_adapter nice_view
-    artifact-name: corne_right
+    artifact-name: unicorny_right
+
+  # Second physical pair: same keymap and hardware, distinct advertised name.
+  - board: nice_nano_v2
+    shield: corne_left nice_view_adapter nice_view
+    cmake-args: -DEXTRA_CONF_FILE=${GITHUB_WORKSPACE}/config/corne_second.conf
+    artifact-name: splitty_left
+
+  - board: nice_nano_v2
+    shield: corne_right nice_view_adapter nice_view
+    cmake-args: -DEXTRA_CONF_FILE=${GITHUB_WORKSPACE}/config/corne_second.conf
+    artifact-name: splitty_right
