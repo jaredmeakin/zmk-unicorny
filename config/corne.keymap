@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: MIT
  */
 
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 3000
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 80
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
@@ -14,10 +17,10 @@
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
 #define THUMBS 36 37 38 39 40 41
 #define SEARCH LS(LC(LA(LG(F20))))
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 3000
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 80
-
 &mmv {
+    // A gentler start for small targets; long holds retain the existing top speed.
+    time-to-max-speed-ms = <600>;
+    acceleration-exponent = <2>;
 };
 
 / {
