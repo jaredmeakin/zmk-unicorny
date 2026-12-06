@@ -17,25 +17,26 @@
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
 #define THUMBS 36 37 38 39 40 41
 #define SEARCH LS(LC(LA(LG(F20))))
-#define MOUSE_PRECISE_SPEED 900
-#define MOUSE_BOOST_SPEED 2100
+// Mouse experiment: Sprint (300 cruising, 7000 full speed).
+#define MOUSE_PRECISE_SPEED 300
+#define MOUSE_BOOST_SPEED 6700
 &mmv {
     // Reach a controllable cruising speed quickly, then hold it steady.
-    time-to-max-speed-ms = <180>;
+    time-to-max-speed-ms = <100>;
     acceleration-exponent = <1>;
 };
 
 / {
     // A second movement stream starts after the precision plateau. The two
-    // speeds add up to the previous 3000 units/s after another 250 ms.
+    // speeds add up to 7000 units/s after another 180 ms.
     behaviors {
         mmv_boost: mouse_move_boost {
             compatible = "zmk,behavior-input-two-axis";
             #binding-cells = <1>;
             x-input-code = <INPUT_REL_X>;
             y-input-code = <INPUT_REL_Y>;
-            delay-ms = <1100>;
-            time-to-max-speed-ms = <250>;
+            delay-ms = <1200>;
+            time-to-max-speed-ms = <180>;
             acceleration-exponent = <1>;
         };
     };
