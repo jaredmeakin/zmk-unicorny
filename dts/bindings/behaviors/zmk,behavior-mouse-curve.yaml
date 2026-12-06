@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MIT
+
+description: Direct mouse movement with a tap ramp and a two-part travel ramp
+
+compatible: "zmk,behavior-mouse-curve"
+
+include: one_param.yaml
+
+properties:
+  x-input-code:
+    type: int
+    required: true
+  y-input-code:
+    type: int
+    required: true
+  trigger-period-ms:
+    type: int
+    default: 16
+  tap-ramp-ms:
+    type: int
+    required: true
+  tap-speed:
+    type: int
+    required: true
+  cruise-at-ms:
+    type: int
+    required: true
+  cruise-percent:
+    type: int
+    required: true
+  max-at-ms:
+    type: int
+    required: true

@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: MIT
  */
 
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 3000
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 5000
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 80
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 // Corne 6-column (3 rows plus 3 thumb keys per half)
 
@@ -17,13 +18,30 @@
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
 #define THUMBS 36 37 38 39 40 41
 #define SEARCH LS(LC(LA(LG(F20))))
-&mmv {
-    // A gentler start for small targets; long holds retain the existing top speed.
-    time-to-max-speed-ms = <600>;
-    acceleration-exponent = <2>;
-};
-
 / {
+    behaviors {
+        mmv_curve: mouse_move_two_phase {
+            compatible = "zmk,behavior-mouse-curve";
+            #binding-cells = <1>;
+            x-input-code = <INPUT_REL_X>;
+            y-input-code = <INPUT_REL_Y>;
+            trigger-period-ms = <16>;
+            // A ~100 ms intentional press travels roughly one Finder row
+            // before host pointer acceleration. A light press stays precise.
+            tap-ramp-ms = <140>;
+            tap-speed = <600>;
+            // Smoothly climb to 60%, then finish the last 40% quickly.
+            cruise-at-ms = <650>;
+            cruise-percent = <60>;
+            max-at-ms = <850>;
+        };
+    };
+
+    mmv_curve_input_listener: mmv_curve_input_listener {
+        compatible = "zmk,input-listener";
+        device = <&mmv_curve>;
+    };
+
     // ╭──────────────────────────────────────────────────────────╮
     // │ ⚡ COMBOS                                                     │
     // ╰──────────────────────────────────────────────────────────╯
@@ -293,8 +311,8 @@
 
         mouse {
             bindings = <
-                &trans &trans &trans &trans &trans &trans &none &msc SCRL_UP &mmv MOVE_UP &msc SCRL_DOWN &none &trans
-                &trans &trans &trans &trans &trans &trans &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT &trans
+                &trans &trans &trans &trans &trans &trans &none &msc SCRL_UP &mmv_curve MOVE_UP &msc SCRL_DOWN &none &trans
+                &trans &trans &trans &trans &trans &trans &msc SCRL_LEFT &mmv_curve MOVE_LEFT &mmv_curve MOVE_DOWN &mmv_curve MOVE_RIGHT &msc SCRL_RIGHT &trans
                 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
                 &trans &trans &trans &mkp LCLK &mkp RCLK &mkp MCLK
             >;

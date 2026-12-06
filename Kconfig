@@ -1,0 +1,5 @@
+DT_COMPAT_ZMK_BEHAVIOR_MOUSE_CURVE := zmk,behavior-mouse-curve
+
+config ZMK_BEHAVIOR_MOUSE_CURVE
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_MOUSE_CURVE))
