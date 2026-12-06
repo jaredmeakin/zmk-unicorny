@@ -238,10 +238,10 @@
 
         base {
             bindings = <
-&kp GRAVE   &kp Q          &kp W         &kp E         &kp R           &kp T        &kp Y      &kp U           &kp I         &kp O         &kp P             &kp BSPC
-&kp TAB     &hrml LCTRL A  &hrml LALT S  &hrml LGUI D  &hrml LSHIFT F  &kp G        &kp H      &hrmr LSHIFT J  &hrmr LGUI K  &hrmr LALT L  &hrmr LCTRL SEMI  &kp SQT
-&caps_word  &kp Z          &kp X         &kp C         &kp V           &kp B        &kp N      &kp M           &kp COMMA     &kp DOT       &kp FSLH          &kp BACKSLASH
-                                         &to 1         &to 2           &kp SPACE    &kp ENTER  &kp MINUS       &kp EQUAL
+                &kp GRAVE &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P &kp BSPC
+                &kp TAB &hrml LCTRL A &hrml LALT S &hrml LGUI D &hrml LSHIFT F &kp G &kp H &hrmr LSHIFT J &hrmr LGUI K &hrmr LALT L &hrmr LCTRL SEMI &kp SQT
+                &caps_word &kp Z &kp X &kp C &kp V &kp B &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp BACKSLASH
+                &to 1 &to 2 &kp SPACE &kp ENTER &kp MINUS &kp EQUAL
             >;
         };
 
@@ -256,10 +256,10 @@
 
         nav {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &none   &mt LG(LEFT) HOME  &kp UP    &mt LG(RIGHT) END  &none   &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &kp LEFT           &kp DOWN  &kp RIGHT          &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans             &trans    &trans             &trans  &trans
-                        &to 0   &to 2   &trans    &trans  &trans             &trans
+                &trans &trans &trans &trans &trans &trans &none &mt LG(LEFT) HOME &kp UP &mt LG(RIGHT) END &none &trans
+                &trans &trans &trans &trans &trans &trans &trans &kp LEFT &kp DOWN &kp RIGHT &trans &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &to 0 &to 2 &trans &trans &trans &trans
             >;
         };
 
@@ -275,10 +275,10 @@
 
         code {
             bindings = <
-&trans  &kp N1                   &kp N2          &kp N3                 &kp N4               &kp N5         &kp LEFT_BRACE        &kp RIGHT_BRACE                     &kp EXCLAMATION        &kp AT                    &kp HASH                 &trans
-&trans  &hrml LEFT_ALT NUMBER_6  &hrml LCTRL N7  &hrml LEFT_COMMAND N8  &hrml LEFT_SHIFT N9  &kp N0         &kp LEFT_PARENTHESIS  &hrmr LEFT_SHIFT RIGHT_PARENTHESIS  &hrmr LEFT_GUI DOLLAR  &hrmr LEFT_ALT AMPERSAND  &hrmr LEFT_CONTROL SEMI  &trans
-&trans  &trans                   &trans          &trans                 &kp ASTERISK         &kp PERCENT    &kp LEFT_BRACKET      &kp RIGHT_BRACKET                   &trans                 &trans                    &trans                   &trans
-                                                 &to 1                  &to 0                &trans         &trans                &trans                              &trans
+                &trans &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp LEFT_BRACE &kp RIGHT_BRACE &kp EXCLAMATION &kp AT &kp HASH &trans
+                &trans &hrml LEFT_ALT NUMBER_6 &hrml LCTRL N7 &hrml LEFT_COMMAND N8 &hrml LEFT_SHIFT N9 &kp N0 &kp LEFT_PARENTHESIS &hrmr LEFT_SHIFT RIGHT_PARENTHESIS &hrmr LEFT_GUI DOLLAR &hrmr LEFT_ALT AMPERSAND &hrmr LEFT_CONTROL SEMI &trans
+                &trans &trans &trans &trans &kp ASTERISK &kp PERCENT &kp LEFT_BRACKET &kp RIGHT_BRACKET &trans &trans &trans &trans
+                &to 1 &to 0 &trans &trans &trans &trans
             >;
         };
 
@@ -293,10 +293,10 @@
 
         mouse {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &none           &msc SCRL_UP    &mmv MOVE_UP    &msc SCRL_DOWN   &none            &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &msc SCRL_LEFT  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_RIGHT  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans          &trans          &trans          &trans           &trans           &trans
-                        &trans  &trans  &trans    &mkp LCLK       &mkp RCLK       &mkp MCLK
+                &trans &trans &trans &trans &trans &trans &none &msc SCRL_UP &mmv MOVE_UP &msc SCRL_DOWN &none &trans
+                &trans &trans &trans &trans &trans &trans &msc SCRL_LEFT &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &msc SCRL_RIGHT &trans
+                &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &mkp LCLK &mkp RCLK &mkp MCLK
             >;
         };
 
@@ -309,10 +309,10 @@
 
         bluetooth {
             bindings = <
-&none  &none  &none  &none  &none  &none    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_SEL 5
-&none  &none  &none  &none  &none  &none    &none         &none         &none         &none         &none         &none
-&none  &none  &none  &none  &none  &none    &none         &none         &none         &none         &none         &bt BT_CLR
-                     &to 0  &to 0  &none    &none         &none         &none
+                &none &none &none &none &none &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &bt BT_SEL 5
+                &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &none &none &none &none &none &none &none &none &none &none &bt BT_CLR
+                &to 0 &to 0 &none &none &none &none
             >;
         };
     };
