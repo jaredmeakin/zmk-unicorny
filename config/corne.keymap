@@ -17,24 +17,25 @@
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
 #define THUMBS 36 37 38 39 40 41
 #define SEARCH LS(LC(LA(LG(F20))))
-#define MOUSE_PRECISE_SPEED 900
-#define MOUSE_BOOST_SPEED 2100
+// Mouse experiment: Balanced (500 cruising, 5500 full speed).
+#define MOUSE_PRECISE_SPEED 500
+#define MOUSE_BOOST_SPEED 5000
 &mmv {
     // Reach a controllable cruising speed quickly, then hold it steady.
-    time-to-max-speed-ms = <180>;
+    time-to-max-speed-ms = <120>;
     acceleration-exponent = <1>;
 };
 
 / {
     // A second movement stream starts after the precision plateau. The two
-    // speeds add up to the previous 3000 units/s after another 250 ms.
+    // speeds add up to 5500 units/s after another 250 ms.
     behaviors {
         mmv_boost: mouse_move_boost {
             compatible = "zmk,behavior-input-two-axis";
             #binding-cells = <1>;
             x-input-code = <INPUT_REL_X>;
             y-input-code = <INPUT_REL_Y>;
-            delay-ms = <1100>;
+            delay-ms = <850>;
             time-to-max-speed-ms = <250>;
             acceleration-exponent = <1>;
         };
