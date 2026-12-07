@@ -31,9 +31,9 @@
             tap-ramp-ms = <140>;
             tap-speed = <600>;
             // Smoothly climb to 60%, then finish the last 40% quickly.
-            cruise-at-ms = <500>;
+            cruise-at-ms = <400>;
             cruise-percent = <60>;
-            max-at-ms = <700>;
+            max-at-ms = <600>;
         };
     };
 
